@@ -58,7 +58,7 @@ jobs:
                     - "8.4"
                     - "8.5"
                     - "8.6"
-        uses: se7enxweb/gh-workflows/.github/workflows/browser-tests.yml@resync/composer-audit-ignore
+        uses: se7enxweb/gh-workflows/.github/workflows/browser-tests.yml@main
         with:
             php-version: ${{ matrix.php }}
             project-version: ${{ inputs.project-version }}
