@@ -2,7 +2,7 @@ name: Browser tests
 
 # Installs a project with this metapackage (from the checkout, or a released
 # version when project-version is given) on SQLite and checks the front page
-# and the admin login in Chromium, on every supported PHP version (8.4 to 8.6). The project is
+# and the admin login in Chromium, on PHP 8.4 to 8.6 (the supported range is 8.4 to 8.7). The project is
 # created from the 6.x branch of the skeleton (Symfony 8) with this checkout swapped in.
 
 on:
@@ -64,6 +64,8 @@ jobs:
             # MySQL until exponential:install reaches the 6.0 line: the upstream 6.0
             # ibexa:install cannot create an SQLite database.
             database: mysql
+            # The 6.0 frontend build (CKEditor 5 dev utils) needs Node.js 24.11 or later.
+            node-version: "24"
             composer-audit-ignore: false
             project-version: ${{ inputs.project-version }}
             send-success-notification: ${{ inputs.send-success-notification == true }}

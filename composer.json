@@ -2,7 +2,7 @@
     "name": "se7enxweb/exponential-platform-dxp",
     "type": "metapackage",
     "license": "(GPL-2.0-or-later or proprietary)",
-    "description": "A meta package for installing 7x Exponential Platform DXP 6.0 (Open Source; Symfony 8; PHP 8.4 to 8.6)",
+    "description": "A meta package for installing 7x Exponential Platform DXP 6.0 (Open Source; Symfony 8; PHP 8.4 to 8.7)",
     "require": {
         "php": ">=8.4",
         "ext-ctype": "*",
