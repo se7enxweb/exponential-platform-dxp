@@ -28,7 +28,7 @@ Symfony Flex configures the project from the recipes in [se7enxweb/sevenx-recipe
 
 ## Packages
 
-The metapackage requires the 6.x line of these packages. `design-system-twig` and `doctrine-migrations` are installed as dependencies of the others.
+The metapackage requires the 6.x line of every one of these packages directly, so each upstream name resolves to its se7enxweb package.
 
 | Package | Replaces |
 |---------|----------|
