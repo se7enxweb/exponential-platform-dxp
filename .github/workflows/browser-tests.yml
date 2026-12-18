@@ -61,6 +61,7 @@ jobs:
         uses: se7enxweb/gh-workflows/.github/workflows/browser-tests.yml@main
         with:
             php-version: ${{ matrix.php }}
+            composer-audit-ignore: false
             project-version: ${{ inputs.project-version }}
             send-success-notification: ${{ inputs.send-success-notification == true }}
         secrets: inherit

@@ -29,7 +29,7 @@
         "ibexa/messenger": "~5.0.x-dev",
         "ibexa/notifications": "~5.0.x-dev",
         "ibexa/post-install": "~5.0.x-dev",
-        "ibexa/rest": "~5.0.x-dev",
+        "se7enxweb/rest": "^5.0.11.0",
         "ibexa/search": "~5.0.x-dev",
         "ibexa/solr": "~5.0.x-dev",
         "ibexa/standard-design": "~5.0.x-dev",
