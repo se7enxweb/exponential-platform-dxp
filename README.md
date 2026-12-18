@@ -1,39 +1,63 @@
-# Exponential Platform DXP (Open Source) Symfony Flex metapackage
+# Exponential Platform DXP 5 (metapackage, 5.x line)
 
-This is a metapackage for Symfony Flex-based Eponential Platform DXP (Stable; Open Source) installation.
+`se7enxweb/exponential-platform-dxp` is the Composer metapackage of **Exponential Platform DXP**, the open source Digital Experience Platform maintained by [7x](https://se7enx.com). Requiring it installs the whole platform at matching versions: the content repository and its persistence, the Admin UI, REST and GraphQL APIs, search, field types, HTTP cache, user management and the installer.
 
-## Requirements
+This branch, `5.x`, is **Exponential Platform DXP 5**. Its releases are v0.0.0.x; the newest is v0.0.0.6.
 
-PHP 8.3 to 8.6. Every change is installed and checked in CI on PHP 8.3, 8.4, 8.5 and 8.6
-(a real project from the skeleton: install, database install, front page and admin login).
+- Based on the Ibexa Open Source 5.0 code base. The core, Admin UI, REST, rich text and system information packages are the se7enxweb versions.
+- Symfony 7.4 LTS.
+- PHP 8.3 to 8.6. Every change is installed and checked in CI on PHP 8.3, 8.4, 8.5 and 8.6: a real project from the skeleton, the database install, the front page and the admin login.
 
 ## Installation
 
-To install the latest version of 7x Eponential Platform DXP (Stable; Open Source), create a new project from [se7enxweb/exponential-platform-dxp-skeleton](https://github.com/se7enxweb/exponential-platform-dxp-skeleton):
+Create a project from the skeleton (v2.0.0.7 or later):
 
+```bash
+composer create-project se7enxweb/exponential-platform-dxp-skeleton my-project
 ```
-composer create-project se7enxweb/exponential-platform-dxp-skeleton
+
+Or start from the [ready-to-run starter](https://github.com/se7enxweb/exponential-platform-dxp-starter), a built project that runs with PHP alone.
+
+To add the platform to an existing Symfony 7.4 project, require a release or the development version of this branch:
+
+```bash
+composer require se7enxweb/exponential-platform-dxp:~0.0.0.6
+composer require se7enxweb/exponential-platform-dxp:5.x-dev
 ```
 
-Learn more about our commercial product - [7x Eponential DXP](https://www.ibexa.co/products).
+Symfony Flex configures the project from the recipes in [se7enxweb/sevenx-recipes](https://github.com/se7enxweb/sevenx-recipes). Add its endpoint to `extra.symfony.endpoint` in `composer.json`, as the skeleton does.
 
-## COPYRIGHT
-Copyright (C) 1998 - 2026 7x. All rights reserved.
+## Packages
 
-Copyright (C) 1999-2025 Ibexa AS (formerly eZ Systems AS). All rights reserved.
+| se7enxweb package | Version |
+|-------------------|---------|
+| `se7enxweb/system-info` | `~5.0.x-dev` |
+| `se7enxweb/admin-ui` | `^5.0.5.0` |
+| `se7enxweb/admin-ui-assets` | `5.0.0.x-dev` |
+| `se7enxweb/exponential-platform-dxp-core` | `^5.0.1.0` |
+| `se7enxweb/fieldtype-richtext` | `5.0.x-dev` |
+| `se7enxweb/rest` | `^5.0.11.0` |
 
-## LICENSE
-This source code is available separately under the following licenses:
+The other packages come from Ibexa Open Source 5.0: `ibexa/doctrine-schema`, `ibexa/content-forms`, `ibexa/core-persistence`, `ibexa/core-search`, `ibexa/cron`, `ibexa/design-engine`, `ibexa/fieldtype-matrix`, `ibexa/fieldtype-query`, `ibexa/graphql`, `ibexa/http-cache`, `ibexa/i18n`, `ibexa/messenger`, `ibexa/notifications`, `ibexa/post-install`, `ibexa/search`, `ibexa/solr`, `ibexa/standard-design`, `ibexa/twig-components`, `ibexa/user`.
 
-A - Ibexa Business Use License Agreement (Ibexa BUL),
-version 2.4 or later versions (as license terms may be updated from time to time)
-Ibexa BUL is granted by having a valid Ibexa DXP (formerly eZ Platform Enterprise) subscription,
-as described at: https://www.ibexa.co/product
-For the full Ibexa BUL license text, please see:
-https://www.ibexa.co/software-information/licenses-and-agreements (latest version applies)
+## Branches and release lines
 
-AND
+| Branch | Line | Project skeleton | Starter | Stack |
+|--------|------|------------------|---------|-------|
+| [`5.x`](https://github.com/se7enxweb/exponential-platform-dxp/tree/5.x) | Exponential Platform DXP 5 (releases v0.0.0.x) | skeleton 2.x ([`5.x`](https://github.com/se7enxweb/exponential-platform-dxp-skeleton/tree/5.x)) | 1.x (`main`) | Symfony 7.4 LTS, PHP 8.3 to 8.6 |
+| [`6.0`](https://github.com/se7enxweb/exponential-platform-dxp/tree/6.0) | Exponential Platform DXP v3.0 | skeleton 3.x ([`6.x`](https://github.com/se7enxweb/exponential-platform-dxp-skeleton/tree/6.x)) | [`2.x`](https://github.com/se7enxweb/exponential-platform-dxp-starter/tree/2.x) | 7x Synergy 8.x (Symfony 8), PHP 8.4 to 8.7 |
+| [`5.x-LB`](https://github.com/se7enxweb/exponential-platform-dxp/tree/5.x-LB) | DXP 5 with the Legacy Bridge | | | the Exponential legacy kernel next to the platform |
+| `6.x-LB` | DXP v3.0 with the Legacy Bridge | | | the Exponential legacy kernel next to the platform |
+| `4.6`, `4.6.x-LB` | Exponential Platform DXP 4.6 lines | [v4x skeleton](https://github.com/se7enxweb/exponential-platform-v4x-dxp-skeleton) | | Symfony 5.4 |
 
-B - GNU General Public License, version 2
-Grants an copyleft open source license with ABSOLUTELY NO WARRANTY. For the full GPL license text, please see:
-https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
+The Legacy Bridge (`-LB`) branches add `se7enxweb/legacy-bridge` and the Exponential legacy kernel, so both kernels serve one database. The `master` branch was renamed to `5.x` in December 2026; skeleton v2.0.0.7 and later require `5.x-dev` or a release.
+
+## Documentation and support
+
+- Documentation: [doc.exponential.earth](https://doc.exponential.earth)
+- 7x: [se7enx.com](https://se7enx.com)
+- Issues: [GitHub issues](https://github.com/se7enxweb/exponential-platform-dxp/issues)
+
+## Credits and license
+
+Exponential Platform DXP 5 builds on Ibexa Open Source 5.0 by Ibexa AS, used under the GNU General Public License, version 2. The 7x changes are released under the GNU General Public License, version 2 or (at your option) any later version. See [LICENSE](LICENSE) and [COPYRIGHT](COPYRIGHT).
