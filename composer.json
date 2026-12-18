@@ -34,6 +34,7 @@
         "se7enxweb/translations": "6.x-dev",
         "se7enxweb/twig-components": "6.x-dev",
         "se7enxweb/user": "6.x-dev",
+        "se7enxweb/synergy": "^8.2",
         "symfony/asset": "^8.1",
         "symfony/cache": "^8.1",
         "symfony/console": "^8.1",
