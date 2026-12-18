@@ -5,7 +5,7 @@
 This branch, `6.0`, is **Exponential Platform DXP v3.0**:
 
 - Based on the Ibexa Open Source 6.0 code base, with every package published under its se7enxweb name. Each package replaces its upstream `ibexa/*` (and older `ezsystems/*`) name, so bundles and code written for those names keep working.
-- Built on Symfony 8, with 7x Synergy 8.x as the Symfony provider ([`se7enxweb/synergy`](https://packagist.org/packages/se7enxweb/synergy), a drop-in for Symfony under the same `Symfony\` namespaces).
+- Runs on 7x Synergy 8.x ([`se7enxweb/synergy`](https://packagist.org/packages/se7enxweb/synergy)), a drop-in for Symfony 8 under the same `Symfony\` namespaces. The metapackage requires it, and it replaces the `symfony/*` packages, so every installation gets it automatically.
 - PHP 8.4 to 8.7 (8.4.1 or later). The asset build needs Node.js 24.11 or later.
 
 ## Installation
@@ -18,7 +18,7 @@ composer create-project se7enxweb/exponential-platform-dxp-skeleton my-project 6
 
 Or start from the 2.x line of the [ready-to-run starter](https://github.com/se7enxweb/exponential-platform-dxp-starter/tree/2.x), a built project that runs with PHP alone.
 
-To add the platform to an existing Symfony 8 project, require the metapackage. Until 3.0.0.0 is tagged, use the development version of this branch:
+To add the platform to an existing Symfony 8 or Synergy 8 project, require the metapackage. Until 3.0.0.0 is tagged, use the development version of this branch:
 
 ```bash
 composer require se7enxweb/exponential-platform-dxp:6.0.x-dev
