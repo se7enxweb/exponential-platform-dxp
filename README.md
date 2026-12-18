@@ -75,7 +75,7 @@ The Legacy Bridge (`-LB`) branches add `se7enxweb/legacy-bridge` and the Exponen
 
 ## Language bitmask
 
-`se7enxweb/exponential-platform-dxp-core` 6.x keeps the language bitmask that upstream 6.0 removed: the `language_mask` columns, the always-available bit in `language_id`, the mask generator and power-of-two language ids. The Exponential legacy kernel and Netgen TagsBundle share the database with the platform and read those bitmasks, so the 6.x line stores languages the way they expect.
+`se7enxweb/exponential-platform-dxp-core` 6.x keeps the language bitmask that upstream 6.0 removed: the `language_mask` columns, the always-available bit in `language_id`, the mask generator and power-of-two language ids. The Exponential legacy kernel and Netgen TagsBundle share the database with the platform and read those bitmasks, so the 6.x line stores languages the way they expect. The upstream migrations that remove the bitmask (the translation tables and foreign keys, dropping the mask columns and renumbering the language ids) are not part of the 6.x line, and a database that has already run them is not supported. See the core's [UPGRADE.md](https://github.com/se7enxweb/core/blob/6.x/UPGRADE.md) and [CHANGELOG.md](https://github.com/se7enxweb/core/blob/6.x/CHANGELOG.md).
 
 ## Documentation and support
 
