@@ -2,10 +2,8 @@ name: Browser tests
 
 # Installs a project with this metapackage (from the checkout, or a released
 # version when project-version is given) on SQLite and checks the front page
-# and the admin login in Chromium. The 6.0 line has no Exponential skeleton branch yet, so the
-# project is created from ibexa/oss-skeleton with this metapackage swapped in; Flex applies the
-# 6.0 recipe of se7enxweb/sevenx-recipes. PHP 8.5 and 8.6 for now: the upstream 6.0 packages
-# this metapackage requires need PHP 8.5; 8.4 joins the matrix with the forks that support it.
+# and the admin login in Chromium, on every supported PHP version (8.4 to 8.6). The project is
+# created from the 6.x branch of the skeleton (Symfony 8) with this checkout swapped in.
 
 on:
     workflow_dispatch:
@@ -57,13 +55,12 @@ jobs:
             fail-fast: false
             matrix:
                 php:
+                    - "8.4"
                     - "8.5"
                     - "8.6"
         uses: se7enxweb/gh-workflows/.github/workflows/browser-tests.yml@main
         with:
             php-version: ${{ matrix.php }}
-            skeleton: ibexa/oss-skeleton
-            skeleton-version: dev-master
             composer-audit-ignore: false
             project-version: ${{ inputs.project-version }}
             send-success-notification: ${{ inputs.send-success-notification == true }}
