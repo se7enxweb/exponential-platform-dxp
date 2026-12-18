@@ -2,6 +2,11 @@
 
 This is a metapackage for Symfony Flex-based Eponential Platform DXP (Stable; Open Source) installation.
 
+## Requirements
+
+PHP 8.3 to 8.6. Every change is installed and checked in CI on PHP 8.3, 8.4, 8.5 and 8.6
+(a real project from the skeleton: install, database install, front page and admin login).
+
 ## Installation
 
 To install the latest version of 7x Eponential Platform DXP (Stable; Open Source), create a new project from [se7enxweb/exponential-platform-dxp-skeleton](https://github.com/se7enxweb/exponential-platform-dxp-skeleton):
