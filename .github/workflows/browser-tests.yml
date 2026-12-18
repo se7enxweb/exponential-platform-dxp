@@ -50,7 +50,7 @@ jobs:
     # checkout swapped in, composer install (resolution and install), the database
     # installed, the assets built, and the front page and the admin login checked in Chromium.
     browser-tests:
-        name: "PHP ${{ matrix.php }}/SQLite"
+        name: "PHP ${{ matrix.php }}/MySQL"
         strategy:
             fail-fast: false
             matrix:
@@ -61,6 +61,9 @@ jobs:
         uses: se7enxweb/gh-workflows/.github/workflows/browser-tests.yml@main
         with:
             php-version: ${{ matrix.php }}
+            # MySQL until exponential:install reaches the 6.0 line: the upstream 6.0
+            # ibexa:install cannot create an SQLite database.
+            database: mysql
             composer-audit-ignore: false
             project-version: ${{ inputs.project-version }}
             send-success-notification: ${{ inputs.send-success-notification == true }}
