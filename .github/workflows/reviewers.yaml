@@ -4,10 +4,20 @@ on:
   pull_request:
     types: [review_requested]
 
+permissions:
+  contents: read
+  pull-requests: write
+
+# One group per branch, pull request or tag: a newer push cancels the run it supersedes. A release tag and a
+# scheduled run are never cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'schedule' && !startsWith(github.ref, 'refs/tags/') }}
+
 jobs:
   call-expand-team-reviewers:
     if: ${{ github.event.requested_team }}
-    uses: ibexa/gh-workflows/.github/workflows/expand-team-reviewers.yml@main
+    uses: se7enxweb/gh-workflows/.github/workflows/expand-team-reviewers.yml@main
     with:
       requested_team: ${{ github.event.requested_team.slug }}
       pull_request_number: ${{ github.event.pull_request.number }}
