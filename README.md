@@ -2,6 +2,8 @@
 
 This is a metapackage for Symfony Flex-based Ibexa Open Source installation.
 
+This branch, `6.x-LB`, is Exponential Platform DXP v3.0 with the Legacy Bridge. It runs on the 7x Synergy 8.2 line ([`se7enxweb/synergy`](https://packagist.org/packages/se7enxweb/synergy) `~8.2.4`), a drop-in for Symfony 8 that the metapackage requires instead of the `symfony/*` packages it replaces, and on PHP 8.4 to 8.7 (tested to 8.6).
+
 ## Installation
 
 To install the latest version of Ibexa Open Source, create a new project from [ibexa/oss-skeleton](https://github.com/ibexa/oss-skeleton):
