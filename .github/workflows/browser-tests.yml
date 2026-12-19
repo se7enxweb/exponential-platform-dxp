@@ -1,7 +1,7 @@
 name: Browser tests
 
 # Installs a project with this metapackage (from the checkout, or a released
-# version when project-version is given) on SQLite and checks the front page
+# version when project-version is given) on SQLite (and on PostgreSQL 17 on PHP 8.4) and checks the front page
 # and the admin login in Chromium, on every supported PHP version (8.3 to 8.6).
 
 on:
@@ -49,7 +49,7 @@ jobs:
     # checkout swapped in, composer install (resolution and install), the database
     # installed, the assets built, and the front page and the admin login checked in Chromium.
     browser-tests:
-        name: "PHP ${{ matrix.php }}/SQLite"
+        name: "PHP ${{ matrix.php }}/${{ matrix.database == 'postgresql' && 'PostgreSQL' || 'SQLite' }}"
         strategy:
             fail-fast: false
             matrix:
@@ -58,9 +58,16 @@ jobs:
                     - "8.4"
                     - "8.5"
                     - "8.6"
+                database:
+                    - sqlite
+                # The install on PostgreSQL 17, on one PHP version.
+                include:
+                    - php: "8.4"
+                      database: postgresql
         uses: se7enxweb/gh-workflows/.github/workflows/browser-tests.yml@main
         with:
             php-version: ${{ matrix.php }}
+            database: ${{ matrix.database }}
             composer-audit-ignore: false
             project-version: ${{ inputs.project-version }}
             send-success-notification: ${{ inputs.send-success-notification == true }}
