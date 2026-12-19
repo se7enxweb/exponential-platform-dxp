@@ -26,7 +26,7 @@ jobs:
             max-parallel: 1
             matrix:
                 branch:
-                    - "6.0"
+                    - "6.x-LB"
         steps:
             - name: Trigger browser tests on ${{ matrix.branch }}
               env:
