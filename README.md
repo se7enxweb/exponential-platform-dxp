@@ -5,8 +5,8 @@
 This branch, `6.0`, is **Exponential Platform DXP v3.0**:
 
 - Based on the Ibexa Open Source 6.0 code base, with every package published under its se7enxweb name. Each package replaces its upstream `ibexa/*` (and older `ezsystems/*`) name, so bundles and code written for those names keep working.
-- Runs on 7x Synergy 8.x ([`se7enxweb/synergy`](https://packagist.org/packages/se7enxweb/synergy)), a drop-in for Symfony 8 under the same `Symfony\` namespaces. The metapackage requires it, and it replaces the `symfony/*` packages, so every installation gets it automatically.
-- PHP 8.4 to 8.7 (8.4.1 or later). The asset build needs Node.js 24.11 or later.
+- Runs on the 7x Synergy 8.2 line ([`se7enxweb/synergy`](https://packagist.org/packages/se7enxweb/synergy) `~8.2.4`), a drop-in for Symfony 8 under the same `Symfony\` namespaces. The metapackage requires it instead of the `symfony/*` packages it replaces, so every installation gets it automatically.
+- PHP 8.4 to 8.7 (tested to 8.6; 8.4.1 or later). Every change is installed in CI on PHP 8.4, 8.5 and 8.6 on SQLite, and on MySQL 8.4 and PostgreSQL 17 on PHP 8.4 and 8.6. The asset build needs Node.js 24.11 or later.
 
 ## Installation
 
@@ -65,11 +65,11 @@ The metapackage requires the 6.x line of every one of these packages directly, s
 
 | Branch | Line | Project skeleton | Starter | Stack |
 |--------|------|------------------|---------|-------|
-| [`5.x`](https://github.com/se7enxweb/exponential-platform-dxp/tree/5.x) | Exponential Platform DXP 5 (releases v0.0.0.x) | skeleton 2.x ([`5.x`](https://github.com/se7enxweb/exponential-platform-dxp-skeleton/tree/5.x)) | 1.x (`main`) | Symfony 7.4 LTS, PHP 8.3 to 8.6 |
-| [`6.0`](https://github.com/se7enxweb/exponential-platform-dxp/tree/6.0) | Exponential Platform DXP v3.0 | skeleton 3.x ([`6.x`](https://github.com/se7enxweb/exponential-platform-dxp-skeleton/tree/6.x)) | [`2.x`](https://github.com/se7enxweb/exponential-platform-dxp-starter/tree/2.x) | Symfony 8 (7x Synergy 8.x), PHP 8.4 to 8.7 |
+| [`5.x`](https://github.com/se7enxweb/exponential-platform-dxp/tree/5.x) | Exponential Platform DXP 5 (releases v0.0.0.x) | skeleton 2.x ([`5.x`](https://github.com/se7enxweb/exponential-platform-dxp-skeleton/tree/5.x)) | 1.x (`main`) | 7x Synergy 7.4 (Symfony 7.4 LTS), PHP 8.3 to 8.7 (tested to 8.6) |
+| [`6.0`](https://github.com/se7enxweb/exponential-platform-dxp/tree/6.0) | Exponential Platform DXP v3.0 | skeleton 3.x ([`6.x`](https://github.com/se7enxweb/exponential-platform-dxp-skeleton/tree/6.x)) | [`2.x`](https://github.com/se7enxweb/exponential-platform-dxp-starter/tree/2.x) | 7x Synergy 8.2 (Symfony 8), PHP 8.4 to 8.7 (tested to 8.6) |
 | [`5.x-LB`](https://github.com/se7enxweb/exponential-platform-dxp/tree/5.x-LB) | DXP 5 with the Legacy Bridge | | | the Exponential legacy kernel next to the platform |
 | `6.x-LB` | DXP v3.0 with the Legacy Bridge | | | the Exponential legacy kernel next to the platform |
-| `4.6`, `4.6.x-LB` | Exponential Platform DXP 4.6 lines | [v4x skeleton](https://github.com/se7enxweb/exponential-platform-v4x-dxp-skeleton) | | Symfony 5.4 |
+| `4.6`, `4.6.x-LB` | Exponential Platform DXP 4.6 lines | [v4x skeleton](https://github.com/se7enxweb/exponential-platform-v4x-dxp-skeleton) | | 7x Synergy 5.4 (Symfony 5.4), PHP 7.4 to 8.7 |
 
 The Legacy Bridge (`-LB`) branches add `se7enxweb/legacy-bridge` and the Exponential legacy kernel, so both kernels serve one database.
 
