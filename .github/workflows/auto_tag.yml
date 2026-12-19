@@ -17,6 +17,12 @@ on:
         default: ''
         required: false
 
+# One group per branch, pull request or tag: a newer push cancels the run it supersedes. A release tag and a
+# scheduled run are never cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'schedule' && !startsWith(github.ref, 'refs/tags/') }}
+
 jobs:
   preparation:
     runs-on: ubuntu-26.04
@@ -25,9 +31,9 @@ jobs:
 
     steps:
       - name: Check for admin-ui-assets package
-        uses: ibexa/gh-workflows/actions/check-composer-package@main
+        uses: se7enxweb/gh-workflows/actions/check-composer-package@main
         with:
-          package: ibexa/admin-ui-assets
+          package: se7enxweb/admin-ui-assets
           version: v${{ inputs.version }}
 
   action:
@@ -40,10 +46,10 @@ jobs:
           persist-credentials: false
 
       - name: Set dependency versions, commit, tag and push
-        uses: ibexa/gh-workflows/actions/create-metapackage-tag@main
+        uses: se7enxweb/gh-workflows/actions/create-metapackage-tag@main
         with:
           version: ${{ inputs.version }}
-          pin-packages: ibexa/admin-ui-assets
+          pin-packages: se7enxweb/admin-ui-assets
           real-op: ${{ inputs.real_op }}
           git-push-args: ${{ inputs.git_push_args }}
           gh-client-id: ${{ secrets.AUTOMATION_CLIENT_ID }}
