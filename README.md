@@ -18,10 +18,11 @@ composer create-project se7enxweb/exponential-platform-dxp-skeleton
 Learn more about our commercial product - [7x Eponential DXP](https://www.ibexa.co/products).
 
 ## COPYRIGHT
+Copyright (C) 1998 - 2026 7x. All rights reserved.
 
 Copyright (C) 1999-2025 Ibexa AS (formerly eZ Systems AS). All rights reserved.
 
-Copyright (C) 2025-2026 7x (se7enx.com). Changes by 7x are available under the same open-source license (GNU GPL v2).
+Copyright (C) 1998-2026 7x (se7enx.com). Changes by 7x are available under the same open-source license (GNU GPL v2).
 
 ## LICENSE
 This source code is available separately under the following licenses:
