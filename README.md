@@ -6,9 +6,9 @@ This is a metapackage for Symfony Flex-based Exponential Platform v4.6.x DXP ins
 
 This branch, `4.6`, is Exponential Platform DXP 4.6. It runs on the 7x Synergy 5.4 line
 ([`se7enxweb/synergy`](https://packagist.org/packages/se7enxweb/synergy) `~5.4.60`), a drop-in for Symfony 5.4 LTS that
-the metapackage requires instead of the `symfony/*` packages it replaces, and on PHP 8.0 to 8.7 (tested to 8.6).
-Every change is installed and checked in CI on PHP 8.0 to 8.6 on SQLite, and on MySQL 8.4 and PostgreSQL 17 on
-PHP 8.0 and 8.6 (a real project from the skeleton: install, database install, front page and admin login).
+the metapackage requires instead of the `symfony/*` packages it replaces, and on PHP 7.4 to 8.7 (tested to 8.6).
+Every change is installed and checked in CI on PHP 7.4 to 8.6 on SQLite, and on MySQL 8.4 and PostgreSQL 17 on
+PHP 7.4 and 8.6 (a real project from the skeleton: install, database install, front page and admin login).
 
 ## Installation
 
