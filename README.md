@@ -4,8 +4,10 @@ This is a metapackage for Symfony Flex-based Eponential Platform DXP (Stable; Op
 
 ## Requirements
 
-PHP 8.3 to 8.6. Every change is installed and checked in CI on PHP 8.3, 8.4, 8.5 and 8.6
-(a real project from the skeleton: install, database install, front page and admin login).
+PHP 8.3 to 8.7 (tested to 8.6), on the 7x Synergy 7.4 line ([`se7enxweb/synergy`](https://packagist.org/packages/se7enxweb/synergy)
+`~7.4.28`), a drop-in for Symfony 7.4 LTS that the metapackage requires instead of the `symfony/*` packages it replaces.
+Every change is installed and checked in CI on PHP 8.3, 8.4, 8.5 and 8.6 on SQLite, and on MySQL 8.4 and PostgreSQL 17
+on PHP 8.3 and 8.6 (a real project from the skeleton: install, database install, front page and admin login).
 
 ## Installation
 
