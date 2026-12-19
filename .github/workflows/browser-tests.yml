@@ -1,8 +1,9 @@
 name: Browser tests
 
 # Installs a project with this metapackage (from the checkout, or a released
-# version when project-version is given) on SQLite (and on PostgreSQL 17 on PHP 8.4) and checks the front page
-# and the admin login in Chromium, on PHP 8.4 to 8.6 (the supported range is 8.4 to 8.7). The project is
+# version when project-version is given) on SQLite, and on MySQL 8.4 and PostgreSQL 17 on PHP 8.4 and 8.6,
+# and checks the front page and the admin login in Chromium, on PHP 8.4 to 8.6 (the supported range is 8.4
+# to 8.7; the shared workflow's setup-php has no PHP 8.7 build yet). The project is
 # created from the 6.x branch of the skeleton (Symfony 8) with this checkout swapped in.
 
 on:
@@ -50,7 +51,7 @@ jobs:
     # checkout swapped in, composer install (resolution and install), the database
     # installed, the assets built, and the front page and the admin login checked in Chromium.
     browser-tests:
-        name: "PHP ${{ matrix.php }}/${{ matrix.database == 'postgresql' && 'PostgreSQL' || 'SQLite' }}"
+        name: "PHP ${{ matrix.php }}/${{ matrix.database == 'postgresql' && 'PostgreSQL' || matrix.database == 'mysql' && 'MySQL' || 'SQLite' }}"
         strategy:
             fail-fast: false
             matrix:
@@ -60,9 +61,15 @@ jobs:
                     - "8.6"
                 database:
                     - sqlite
-                # The install on PostgreSQL 17, on one PHP version.
+                # The install on MySQL 8.4 and PostgreSQL 17, on the lowest and the highest tested PHP version.
                 include:
                     - php: "8.4"
+                      database: mysql
+                    - php: "8.4"
+                      database: postgresql
+                    - php: "8.6"
+                      database: mysql
+                    - php: "8.6"
                       database: postgresql
         uses: se7enxweb/gh-workflows/.github/workflows/browser-tests.yml@main
         with:
