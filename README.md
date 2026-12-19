@@ -60,4 +60,14 @@ The Legacy Bridge (`-LB`) branches add `se7enxweb/legacy-bridge` and the Exponen
 
 ## Credits and license
 
-Exponential Platform DXP 5 builds on Ibexa Open Source 5.0 by Ibexa AS, used under the GNU General Public License, version 2. The 7x changes are released under the GNU General Public License, version 2 or (at your option) any later version. See [LICENSE](LICENSE) and [COPYRIGHT](COPYRIGHT).
+Exponential Platform DXP 5 builds on Ibexa Open Source 5.0 by Ibexa AS.
+
+Copyright (C) 1999-2025 Ibexa AS (formerly eZ Systems AS). All rights reserved.
+
+Copyright (C) 2025-2026 7x (se7enx.com). Changes by 7x are available under the same open-source license (GNU GPL v2).
+
+This source code is available separately under the Ibexa Business Use License Agreement (Ibexa BUL),
+version 2.4 or later versions, granted by having a valid Ibexa DXP subscription
+([license terms](https://www.ibexa.co/software-information/licenses-and-agreements)), AND under the
+[GNU General Public License, version 2](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html), with
+ABSOLUTELY NO WARRANTY. See [LICENSE](LICENSE) and [COPYRIGHT](COPYRIGHT).
