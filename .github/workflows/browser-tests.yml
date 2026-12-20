@@ -31,6 +31,11 @@ jobs:
         name: "PHP 8.3/SQLite"
         uses: se7enxweb/gh-workflows/.github/workflows/browser-tests.yml@main
         with:
+            # There is no DXP skeleton for the 3.3 line: Exponential Platform Legacy 3.x is the
+            # 3.3 project, so the tests install this metapackage into it.
+            skeleton: se7enxweb/exponential-platform-legacy
+            skeleton-version: 3.x-dev
+            remove-packages: se7enxweb/oss
             project-version: ${{ inputs.project-version }}
             send-success-notification: ${{ inputs.send-success-notification == true }}
         secrets: inherit
