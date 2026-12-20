@@ -75,6 +75,8 @@ jobs:
             php-version: ${{ matrix.php }}
             database: ${{ matrix.database }}
             composer-audit-ignore: false
+            # The 5.x front-end build (CKEditor 48, ckeditor5-dev-utils 61) needs Node 24, as upstream's 5.0 images use.
+            node-version: "24"
             project-version: ${{ inputs.project-version }}
             send-success-notification: ${{ inputs.send-success-notification == true }}
         secrets: inherit
