@@ -11,7 +11,7 @@
         "se7enxweb/doctrine-schema": "^5.0.11.1",
         "se7enxweb/system-info": "^5.0.11.1",
         "se7enxweb/admin-ui": "^5.0.11.1",
-        "se7enxweb/admin-ui-assets": "^5.0.11.1",
+        "se7enxweb/admin-ui-assets": "^5.0.11.2",
         "se7enxweb/content-forms": "^5.0.11.1",
         "se7enxweb/exponential-platform-dxp-core": "^5.1.4",
         "se7enxweb/core-persistence": "^5.0.11.1",
