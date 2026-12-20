@@ -4,7 +4,7 @@
 
 This branch, `5.x`, is **Exponential Platform DXP 5**. Its releases are v0.0.0.x; the newest is v0.0.0.6.
 
-- Based on the Ibexa Open Source 5.0 code base. The core, Admin UI, REST, rich text and system information packages are the se7enxweb versions.
+- Based on the Ibexa Open Source 5.0 code base. Every platform package is the se7enxweb version (the 5.0.11.1 forks and `se7enxweb/exponential-platform-dxp-core` 5.1), on 7x Synergy 7.4; no upstream `ibexa/*` package is installed.
 - Runs on the 7x Synergy 7.4 line ([`se7enxweb/synergy`](https://packagist.org/packages/se7enxweb/synergy) `~7.4.28`), a drop-in for Symfony 7.4 LTS under the same `Symfony\` namespaces. The metapackage requires it instead of the `symfony/*` packages it replaces.
 - PHP 8.3 to 8.7 (tested to 8.6). Every change is installed and checked in CI on PHP 8.3, 8.4, 8.5 and 8.6 on SQLite, and on MySQL 8.4 and PostgreSQL 17 on PHP 8.3 and 8.6: a real project from the skeleton, the database install, the front page and the admin login.
 
