@@ -1,16 +1,14 @@
-# Ibexa Open Source Symfony Flex metapackage
+# Exponential Platform DXP 3.3
 
-This is a metapackage for Symfony Flex-based Ibexa Open Source installation.
+`se7enxweb/exponential-platform-dxp` 3.3 is the Composer metapackage of the eZ Platform 3.3 open source stack, built from 7x packages only: the se7enxweb kernel, admin UI, REST, GraphQL, rich text and the other platform packages, on 7x Synergy 5.4. Requiring it installs no upstream `ezsystems/*` or `ibexa/*` package.
 
 ## Installation
 
-To install the latest version of Ibexa Open Source, create a new project from [ibexa/oss-skeleton](https://github.com/ibexa/oss-skeleton):
-
 ```
-composer create-project ibexa/oss-skeleton:^3.3
+composer require se7enxweb/exponential-platform-dxp:^3.3.44.1
 ```
 
-Learn more about our commercial product - [Ibexa DXP](https://www.ibexa.co/products).
+`se7enxweb/oss` 3.3 is kept as the reference copy of the upstream package list; projects require this metapackage.
 
 ## COPYRIGHT
 Copyright (C) 1999-2021 Ibexa AS (formerly eZ Systems AS). All rights reserved.
