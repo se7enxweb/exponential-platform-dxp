@@ -36,6 +36,8 @@ jobs:
             skeleton: se7enxweb/exponential-platform-legacy
             skeleton-version: 3.x-dev
             remove-packages: se7enxweb/oss
+            # Platform Legacy 3.x builds its assets on Node 20 (its .nvmrc; package.json engines ^18 || ^20).
+            node-version: "20"
             project-version: ${{ inputs.project-version }}
             send-success-notification: ${{ inputs.send-success-notification == true }}
         secrets: inherit
