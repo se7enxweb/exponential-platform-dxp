@@ -1,32 +1,28 @@
-# Ibexa Open Source Symfony Flex metapackage
+# Exponential Platform on eZ Platform 2.5 (metapackage, 2.5 line)
 
-This is a metapackage for Symfony Flex-based Ibexa Open Source installation.
+`se7enxweb/exponential-platform-dxp` is the Composer metapackage of the platforms maintained by [7x](https://se7enx.com). This branch, `2.5`, installs the **eZ Platform 2.5 generation** (kernel 7.5) from 7x packages only, at matching versions: the content repository, the Admin UI, REST and GraphQL, Solr search, the RichText and Matrix field types, HTTP cache, cron, user management and the installer.
+
+- Versions are `2.5.32.N`: the last upstream eZ Platform 2.5 release, v2.5.32, plus a fourth position that counts the 7x releases on top of it.
+- Every package is a se7enxweb package. Forks that are required by upstream names elsewhere replace those names (`ezsystems/*`, `netgen/*`, `ibexa/*`), so bundles written for them keep working and the upstream package is never installed next to its fork.
+- Runs on the 7x Synergy 3.4 line ([`se7enxweb/synergy`](https://packagist.org/packages/se7enxweb/synergy) `~3.4.62`), a drop-in for Symfony 3.4 with the security fixes backported, and the 7x Twig 2 line.
+- PHP 7.4 and 8.x.
 
 ## Installation
 
-To install the latest version of Ibexa Open Source, create a new project from [ibexa/oss-skeleton](https://github.com/ibexa/oss-skeleton):
+Projects require the platform only through this metapackage, one line per platform version:
 
-```
-composer create-project ibexa/oss-skeleton:^3.3
+```json
+"require": {
+    "se7enxweb/exponential-platform-dxp": "~2.5.32.1"
+}
 ```
 
-Learn more about our commercial product - [Ibexa DXP](https://www.ibexa.co/products).
+[Exponential Platform Nexus](https://github.com/se7enxweb/exponential-platform-nexus) 1.0 is the ready-made project on this line.
+
+Composer's security blocking stays on. Advisories that are filed against the upstream names a 7x fork replaces (for example `symfony/*` 3.4, fixed in Synergy 3.4) are ignored in the project's `config.policy.advisories.ignore-id` only with an entry naming the fork release that carries the fix.
 
 ## COPYRIGHT
-Copyright (C) 1999-2021 Ibexa AS (formerly eZ Systems AS). All rights reserved.
+Copyright (C) 1999-2026 7x (se7enx.com), and Ibexa AS (formerly eZ Systems AS) for the original eZ Platform code. All rights reserved.
 
 ## LICENSE
-This source code is available separately under the following licenses:
-
-A - Ibexa Business Use License Agreement (Ibexa BUL),
-version 2.4 or later versions (as license terms may be updated from time to time)
-Ibexa BUL is granted by having a valid Ibexa DXP (formerly eZ Platform Enterprise) subscription,
-as described at: https://www.ibexa.co/product
-For the full Ibexa BUL license text, please see:
-https://www.ibexa.co/software-information/licenses-and-agreements (latest version applies)
-
-AND
-
-B - GNU General Public License, version 2
-Grants an copyleft open source license with ABSOLUTELY NO WARRANTY. For the full GPL license text, please see:
-https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
+This metapackage and the eZ Platform 2.5 packages it installs are available under the GNU General Public License, version 2 (GPL-2.0-only). See the LICENSE file.

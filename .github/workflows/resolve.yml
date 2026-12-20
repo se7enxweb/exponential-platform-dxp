@@ -1,0 +1,67 @@
+name: Resolve
+
+# Resolves a project that requires this metapackage (from the checkout) on every supported PHP
+# version with Composer's security blocking on, and fails if the lock holds an ezsystems/*,
+# ibexa/* or netgen/* package: every platform package of the eZ Platform 2.5 line comes from 7x.
+# The test project (.github/resolve/composer.json) ignores only advisories filed against upstream
+# names that a 7x fork replaces, each entry naming the fork release that carries the fix.
+
+on:
+    push:
+        branches:
+            - "[0-9]+.[0-9]+"
+    pull_request: ~
+    workflow_dispatch: ~
+
+permissions:
+    contents: read
+
+jobs:
+    composer-validate:
+        name: composer validate
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+            - uses: shivammathur/setup-php@v2
+              with:
+                  php-version: "8.3"
+                  coverage: none
+                  tools: composer:v2
+            - run: composer validate --no-check-lock
+
+    resolve:
+        name: PHP ${{ matrix.php }}
+        needs: composer-validate
+        runs-on: ubuntu-latest
+        timeout-minutes: 20
+        strategy:
+            fail-fast: false
+            matrix:
+                php: ["7.4", "8.0", "8.1", "8.2", "8.3", "8.4", "8.5"]
+        steps:
+            - uses: actions/checkout@v4
+              with:
+                  path: meta
+            - uses: shivammathur/setup-php@v2
+              with:
+                  php-version: ${{ matrix.php }}
+                  coverage: none
+                  extensions: intl, xsl, gd, curl, mbstring, pdo_sqlite
+                  tools: composer:v2
+            - name: Composer version
+              run: composer --version
+            - name: Resolve a project on this metapackage (security blocking on)
+              run: |
+                  mkdir project && cp meta/.github/resolve/composer.json project/
+                  cd project
+                  composer config repositories.meta '{"type":"path","url":"../meta","options":{"symlink":false,"versions":{"se7enxweb/exponential-platform-dxp":"2.5.x-dev"}}}'
+                  composer require --no-update "se7enxweb/exponential-platform-dxp:2.5.x-dev"
+                  # On PHP 8, php+ is ignored as in Exponential Platform Nexus 1.0's CI: several locked dependencies
+                  # of the 2.5 line (se7enxweb/symfony-tools, ocramius/proxy-manager 2.x) declare PHP 7 ranges only.
+                  if php -r 'exit(PHP_VERSION_ID >= 80000 ? 0 : 1);'; then export COMPOSER_IGNORE_PLATFORM_REQ=php+; fi
+                  composer update --no-install --no-progress --no-interaction
+            - name: No upstream package next to its 7x fork
+              run: |
+                  php -r '$l=json_decode(file_get_contents("project/composer.lock"),true); $bad=[];
+                  foreach (array_merge($l["packages"],$l["packages-dev"]) as $p) { if (preg_match("#^(ezsystems|ibexa|netgen)/#",$p["name"])) $bad[]=$p["name"]." ".$p["version"]; }
+                  echo count($l["packages"])," packages\n"; if ($bad) { echo "Upstream packages installed:\n  ",implode("\n  ",$bad),"\n"; exit(1); }'
