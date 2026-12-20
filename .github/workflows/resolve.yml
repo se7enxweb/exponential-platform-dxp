@@ -56,9 +56,6 @@ jobs:
                   cd project
                   composer config repositories.meta '{"type":"path","url":"../meta","options":{"symlink":false,"versions":{"se7enxweb/exponential-platform-dxp":"2.5.x-dev"}}}'
                   composer require --no-update "se7enxweb/exponential-platform-dxp:2.5.x-dev"
-                  # On PHP 8, php+ is ignored as in Exponential Platform Nexus 1.0's CI: several locked dependencies
-                  # of the 2.5 line (se7enxweb/symfony-tools, ocramius/proxy-manager 2.x) declare PHP 7 ranges only.
-                  if php -r 'exit(PHP_VERSION_ID >= 80000 ? 0 : 1);'; then export COMPOSER_IGNORE_PLATFORM_REQ=php+; fi
                   composer update --no-install --no-progress --no-interaction
             - name: No upstream package next to its 7x fork
               run: |
