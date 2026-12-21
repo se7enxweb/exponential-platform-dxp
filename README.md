@@ -8,6 +8,8 @@
 composer require se7enxweb/exponential-platform-dxp:^3.3.44.1
 ```
 
+Twig and JWT come from the 7x forks on every PHP version: `se7enxweb/twig` 3.19 (Twig 3.x for PHP 8.0, with the security fixes of Twig 3.26 to 3.31.1 backported) and `se7enxweb/jwt` 4.3 (lcobucci/jwt 4.x with the fix of GHSA-g3gx-p6xp-9gxq backported; the fixed upstream 5.6.2 needs PHP 8.2). Both replace the upstream package at their own version, so Composer's security blocking still reports the upstream advisories for them: a project carries the fork evidence in its `config.policy.advisories.ignore-id`, as Exponential Platform Legacy 3.3 and Nexus 1.1 do.
+
 `se7enxweb/oss` 3.3 is kept as the reference copy of the upstream package list; projects require this metapackage.
 
 ## COPYRIGHT

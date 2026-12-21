@@ -29,6 +29,8 @@
         "se7enxweb/ezplatform-standard-design": "^0.3.12",
         "se7enxweb/ezplatform-user": "^2.3.15",
         "se7enxweb/synergy": "~5.4.61",
+        "se7enxweb/twig": "~3.19.3",
+        "se7enxweb/jwt": "~4.3.1",
         "symfony/flex": "^1.17 || ^2",
         "symfony/monolog-bundle": "^3.6.0",
         "symfony/orm-pack": "^1.0",
