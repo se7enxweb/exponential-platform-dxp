@@ -6,6 +6,7 @@
 - Every package is a se7enxweb package. Forks that are required by upstream names elsewhere replace those names (`ezsystems/*`, `netgen/*`, `ibexa/*`), so bundles written for them keep working and the upstream package is never installed next to its fork.
 - Runs on the 7x Synergy 3.4 line ([`se7enxweb/synergy`](https://packagist.org/packages/se7enxweb/synergy) `~3.4.62`), a drop-in for Symfony 3.4 with the security fixes backported, and the 7x Twig 2 line.
 - PHP 7.4 and 8.x.
+- Twig comes from the 7x Twig 2 fork, `se7enxweb/twig` `^2.16.7`, which backports the security fixes of upstream Twig up to 3.32.1. Because it replaces `twig/twig` at its own version, Composer still reports the upstream Twig advisories for it, so a project lists them with the fork evidence in its own `config.policy.advisories.ignore-id` (ignores in a dependency have no effect), as Exponential Platform Legacy 2.5 and Nexus 1.0 do. For the advisories of 2026-12-21 these are PKSA-f86z-x44d-xqqr (CVE-2026-156285), PKSA-z3tt-2wwq-j9dq (CVE-2026-156286), PKSA-rgff-47cp-r7qy (CVE-2026-156287) and PKSA-hw1r-dr9r-zdcm (CVE-2026-156288), fixed in se7enxweb/twig 2.16.7.
 
 ## Installation
 

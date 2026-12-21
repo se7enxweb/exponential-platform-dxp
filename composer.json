@@ -32,7 +32,7 @@
         "se7enxweb/proxy-manager-lts": "^1.0.19.1",
         "se7enxweb/cron-cron": "^1.4.3",
         "se7enxweb/synergy": "~3.4.62",
-        "se7enxweb/twig": "^2.16.6",
+        "se7enxweb/twig": "^2.16.7",
         "se7enxweb/templated-uri-bundle": "^3.3.2.4",
         "se7enxweb/flysystem": "^1.1.11",
         "se7enxweb/graphql-php": "^0.13.14",
