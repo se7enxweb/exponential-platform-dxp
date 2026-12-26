@@ -63,3 +63,10 @@ The Legacy Bridge (`-LB`) branches add `se7enxweb/legacy-bridge` and the Exponen
 Copyright (C) 1998 - 2026 Exponential Foundation and 7x. All rights reserved.
 
 Exponential Platform DXP 5 builds on Ibexa Open Source 5.0 by Ibexa AS, used under the GNU General Public License, version 2. The 7x changes are released under the GNU General Public License, version 2 or (at your option) any later version. See [LICENSE](LICENSE) and [COPYRIGHT](COPYRIGHT).
+
+## Custom tags
+
+Rich text custom tags come from the Exponential Platform custom tag library
+([`se7enxweb/exponential-platform-custom-tags-bundle`](https://github.com/se7enxweb/exponential-platform-custom-tags-bundle), branch 5.x): ready-made tags with typed
+attributes, nesting rules, English and German labels and accessible templates. See
+[doc/custom-tags.md](doc/custom-tags.md) (Deutsch: [doc/ger-de/custom-tags.md](doc/ger-de/custom-tags.md)).
