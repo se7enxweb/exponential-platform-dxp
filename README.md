@@ -27,3 +27,10 @@ Copyright (C) 1999-2026 7x (se7enx.com), and Ibexa AS (formerly eZ Systems AS) f
 
 ## LICENSE
 This metapackage and the eZ Platform 2.5 packages it installs are available under the GNU General Public License, version 2 (GPL-2.0-only). See the LICENSE file.
+
+## Custom tags
+
+Rich text custom tags come from the Exponential Platform custom tag library
+([`se7enxweb/exponential-platform-custom-tags-bundle`](https://github.com/se7enxweb/exponential-platform-custom-tags-bundle), branch 2.x): ready-made tags with typed
+attributes, nesting rules, English and German labels and accessible templates. See
+[doc/custom-tags.md](doc/custom-tags.md) (Deutsch: [doc/ger-de/custom-tags.md](doc/ger-de/custom-tags.md)).
