@@ -46,7 +46,8 @@
         "platformsh/symfonyflex-bridge": "^2.4",
         "sensio/framework-extra-bundle": "^6.1.0",
         "twig/extra-bundle": "^3.1.1",
-        "doctrine/doctrine-bundle": "^2.4.2"
+        "doctrine/doctrine-bundle": "^2.4.2",
+        "se7enxweb/exponential-platform-custom-tags-bundle": "^4.0@dev"
     },
     "conflict": {
         "doctrine/doctrine-bundle": "2.6.3",
