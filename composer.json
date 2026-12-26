@@ -50,7 +50,8 @@
         "lexik/jwt-authentication-bundle": "^3.2",
         "monolog/monolog": "^3.8",
         "twig/extra-bundle": "^3.1.1",
-        "doctrine/doctrine-bundle": "^3.1"
+        "doctrine/doctrine-bundle": "^3.1",
+        "se7enxweb/exponential-platform-custom-tags-bundle": "^6.0@dev"
     },
     "conflict": {
         "doctrine/doctrine-bundle": "2.6.3",
