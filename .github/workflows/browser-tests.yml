@@ -71,7 +71,7 @@ jobs:
                       database: mysql
                     - php: "8.6"
                       database: postgresql
-        uses: se7enxweb/gh-workflows/.github/workflows/browser-tests.yml@main
+        uses: se7enxweb/gh-workflows/.github/workflows/browser-tests.yml@proof/recipe-host-blocked
         with:
             php-version: ${{ matrix.php }}
             database: ${{ matrix.database }}
