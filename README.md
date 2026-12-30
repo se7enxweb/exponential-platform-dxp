@@ -85,7 +85,7 @@ The Legacy Bridge (`-LB`) branches add `se7enxweb/legacy-bridge` and the Exponen
 
 ## Credits and license
 
-Copyright (C) 1998 - 2026 Exponential Foundation and 7x. All rights reserved.
+Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
 
 Exponential Platform DXP v3.0 builds on Ibexa Open Source 6.0 by Ibexa AS, used under the GNU General Public License, version 2. The 7x changes are released under the GNU General Public License, version 2 or (at your option) any later version. See [LICENSE](LICENSE) and [COPYRIGHT](COPYRIGHT).
 
