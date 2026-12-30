@@ -23,6 +23,8 @@ Projects require the platform only through this metapackage, one line per platfo
 Composer's security blocking stays on. Advisories that are filed against the upstream names a 7x fork replaces (for example `symfony/*` 3.4, fixed in Synergy 3.4) are ignored in the project's `config.policy.advisories.ignore-id` only with an entry naming the fork release that carries the fix.
 
 ## COPYRIGHT
+Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+
 Copyright (C) 1999-2026 7x (se7enx.com), and Ibexa AS (formerly eZ Systems AS) for the original eZ Platform code. All rights reserved.
 
 ## LICENSE
