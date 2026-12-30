@@ -15,6 +15,8 @@ The Twig 3.32.1 advisories need these four entries, with the evidence "Fixed in 
 `se7enxweb/oss` 3.3 is kept as the reference copy of the upstream package list; projects require this metapackage.
 
 ## COPYRIGHT
+Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+
 Copyright (C) 1999-2021 Ibexa AS (formerly eZ Systems AS). All rights reserved.
 
 ## LICENSE
