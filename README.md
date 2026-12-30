@@ -20,7 +20,7 @@ composer create-project se7enxweb/exponential-platform-dxp-skeleton
 Learn more about our commercial product - [7x Eponential DXP](https://www.ibexa.co/products).
 
 ## COPYRIGHT
-Copyright (C) 1998 - 2026 Exponential Foundation and 7x. All rights reserved.
+Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
 
 Copyright (C) 1999-2025 Ibexa AS (formerly eZ Systems AS). All rights reserved.
 
