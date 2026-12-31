@@ -51,10 +51,11 @@ jobs:
             matrix:
                 php:
                     - "8.0"
+                    - "8.1"
                     - "8.6"
                 database:
                     - sqlite
-        uses: se7enxweb/gh-workflows/.github/workflows/browser-tests.yml@browser-tests-server-errors
+        uses: se7enxweb/gh-workflows/.github/workflows/browser-tests.yml@class-list-check
         with:
             php-version: ${{ matrix.php }}
             database: ${{ matrix.database }}
