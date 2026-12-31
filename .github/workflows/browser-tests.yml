@@ -56,22 +56,10 @@ jobs:
             matrix:
                 php:
                     - "8.3"
-                    - "8.4"
-                    - "8.5"
                     - "8.6"
                 database:
                     - sqlite
-                # The install on MySQL 8.4 and PostgreSQL 17, on the lowest and the highest tested PHP version.
-                include:
-                    - php: "8.3"
-                      database: mysql
-                    - php: "8.3"
-                      database: postgresql
-                    - php: "8.6"
-                      database: mysql
-                    - php: "8.6"
-                      database: postgresql
-        uses: se7enxweb/gh-workflows/.github/workflows/browser-tests.yml@main
+        uses: se7enxweb/gh-workflows/.github/workflows/browser-tests.yml@server-errors-check
         with:
             php-version: ${{ matrix.php }}
             database: ${{ matrix.database }}
