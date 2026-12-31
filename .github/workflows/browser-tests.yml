@@ -60,7 +60,7 @@ jobs:
                     - "8.6"
                 database:
                     - sqlite
-        uses: se7enxweb/gh-workflows/.github/workflows/browser-tests.yml@recipe-branch-check
+        uses: se7enxweb/gh-workflows/.github/workflows/browser-tests.yml@bridge-routes-check
         with:
             php-version: ${{ matrix.php }}
             database: ${{ matrix.database }}
