@@ -75,10 +75,13 @@ The Legacy Bridge (`-LB`) branches add `se7enxweb/legacy-bridge` and the Exponen
 
 ## Language bitmask
 
-**How many content languages?** At most 62 today, on every line of Exponential Platform, Nexus, Legacy and DXP: each language
-is one bit of the mask, and each can be the main language of content. Exponential 6.0.15 (main branch) on a database of its
-own has no fixed maximum number of content languages. Do not switch its further languages on
-(`./console exp:language:extra`) in a database that a Platform uses.
+**How many content languages?** Core 6.0.0.9 and later have no fixed maximum number of content languages. 62 of them can
+be the main language of content, because each of these is one bit of the mask; further ones are for translations. Core
+4.6.33.10 and later, and core 5.1.7 and later in Exponential Platform Legacy 5, can do this too. Older versions and all
+other lines have at most 62 content languages. The further ones need an Exponential on the same database: they are
+switched on there, in its development version (main branch), and only when every platform on this database has one of
+the versions named here. Do not switch them on yet for a public site on Oracle, SQL Server or MongoDB. The guide of the
+core: [More than 62 content languages](https://github.com/se7enxweb/core/blob/6.x/doc/content-languages.md).
 
 `se7enxweb/exponential-platform-dxp-core` 6.x keeps the language bitmask that upstream 6.0 removed: the `language_mask` columns, the always-available bit in `language_id`, the mask generator and power-of-two language ids. The Exponential legacy kernel and Netgen TagsBundle share the database with the platform and read those bitmasks, so the 6.x line stores languages the way they expect. The upstream migrations that remove the bitmask (the translation tables and foreign keys, dropping the mask columns and renumbering the language ids) are not part of the 6.x line, and a database that has already run them is not supported. See the core's [UPGRADE.md](https://github.com/se7enxweb/core/blob/6.x/UPGRADE.md) and [CHANGELOG.md](https://github.com/se7enxweb/core/blob/6.x/CHANGELOG.md).
 
